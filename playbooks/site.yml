@@ -1,0 +1,22 @@
+# ✅ Purpose: Basic automation to update packages and install commonly used tools.
+
+---
+- name: Configure all containers
+  hosts: containers
+  become: yes
+  tasks:
+    - name: Update all packages
+      apt:
+        update_cache: yes
+        upgrade: dist
+
+    - name: Install useful tools
+      apt:
+        name:
+          - curl
+          - vim
+          - git
+          - net-tools
+          - unzip
+          - htop
+        state: present
